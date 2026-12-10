@@ -116,7 +116,7 @@ export const MyTasksView: React.FC<MyTasksViewProps> = ({ onNavigate, initialFil
         a.date_echeance.localeCompare(b.date_echeance)
     );
 
-  const iconButton = 'p-1.5 rounded-lg transition-colors disabled:opacity-40 disabled:cursor-not-allowed';
+  const iconButton = 'touch-target p-1.5 rounded-lg transition-colors disabled:opacity-40 disabled:cursor-not-allowed';
 
   return (
     <div className="space-y-6">
@@ -178,7 +178,7 @@ export const MyTasksView: React.FC<MyTasksViewProps> = ({ onNavigate, initialFil
             </div>
 
             <div className="flex flex-col sm:flex-row gap-2 sm:items-center">
-              <div className="relative min-w-220px">
+              <div className="relative w-full sm:w-auto sm:min-w-220px">
                 <div className="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none text-slate-400">
                   <Search className="w-3.5 h-3.5" />
                 </div>
@@ -203,9 +203,97 @@ export const MyTasksView: React.FC<MyTasksViewProps> = ({ onNavigate, initialFil
             </div>
           </div>
 
-          <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
-            <div className="overflow-x-auto">
-              <table className="w-full text-left text-xs border-collapse">
+          <div className="space-y-3 sm:hidden">
+            {filtered.length === 0 ? (
+              <p className="rounded-xl border border-slate-200 bg-white py-10 text-center text-xs text-slate-400">
+                Aucune tâche ne correspond à votre sélection.
+              </p>
+            ) : (
+              filtered.map((t) => {
+                const retard = estEnRetard(t);
+
+                return (
+                  <article
+                    key={t.id}
+                    className={`rounded-xl border p-4 ${
+                      retard ? 'border-rose-200 bg-rose-50/40' : 'border-slate-200 bg-white'
+                    }`}
+                  >
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="min-w-0">
+                        <h2 className="text-sm font-semibold leading-snug text-slate-900">{t.titre}</h2>
+                        {t.description && (
+                          <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-slate-500">
+                            {t.description}
+                          </p>
+                        )}
+                      </div>
+                      <TaskStatusBadge status={t.statut} isOverdue={retard} />
+                    </div>
+
+                    <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-slate-100 pt-3 text-xs">
+                      <TaskPriorityBadge priority={t.priorite} />
+                      <span className={retard ? 'font-semibold text-rose-700' : 'text-slate-600'}>
+                        Échéance : {formatJour(t.date_echeance)}
+                      </span>
+                    </div>
+
+                    <div className="mt-3 flex items-center justify-between gap-3">
+                      <button
+                        onClick={() => onNavigate('project-detail', { id: t.projet_id, tab: 'taches' })}
+                        className="inline-flex min-w-0 items-center gap-1 text-left text-xs font-medium text-brand-800 hover:text-brand-950"
+                        title="Ouvrir le projet"
+                      >
+                        <span className="truncate">{t.projet?.titre ?? `Projet #${t.projet_id}`}</span>
+                        <ExternalLink className="h-3 w-3 shrink-0" />
+                      </button>
+
+                      <div className="flex shrink-0 items-center gap-1">
+                        {t.statut === 'en_cours' ? (
+                          <>
+                            <button
+                              onClick={() => handleStatusChange(t, 'termine')}
+                              disabled={busyId === t.id}
+                              className={`${iconButton} text-slate-500 hover:bg-emerald-50 hover:text-emerald-700`}
+                              aria-label={`Marquer « ${t.titre} » comme terminée`}
+                            >
+                              <CheckCircle className="h-5 w-5" />
+                            </button>
+                            <button
+                              onClick={() => handleStatusChange(t, 'annule')}
+                              disabled={busyId === t.id}
+                              className={`${iconButton} text-slate-500 hover:bg-slate-100 hover:text-slate-700`}
+                              aria-label={`Annuler « ${t.titre} »`}
+                            >
+                              <XCircle className="h-5 w-5" />
+                            </button>
+                          </>
+                        ) : (
+                          <button
+                            onClick={() => handleStatusChange(t, 'en_cours')}
+                            disabled={busyId === t.id}
+                            className={`${iconButton} text-slate-500 hover:bg-brand-50 hover:text-brand-800`}
+                            aria-label={`Rouvrir « ${t.titre} »`}
+                          >
+                            <RotateCcw className="h-5 w-5" />
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                  </article>
+                );
+              })
+            )}
+          </div>
+
+          <div className="hidden overflow-hidden rounded-xl border border-slate-200 bg-white sm:block">
+            <div
+              className="responsive-table-scroll"
+              role="region"
+              aria-label="Tableau de mes tâches, défilement horizontal possible"
+              tabIndex={0}
+            >
+              <table className="min-w-[760px] w-full text-left text-xs border-collapse">
                 <thead>
                   <tr className="bg-slate-50/80 border-b border-slate-200 text-slate-500 font-medium">
                     <th className="py-3 px-4">Tâche</th>

@@ -52,28 +52,16 @@ export const MonthlyProgressChart: React.FC<MonthlyProgressChartProps> = ({ task
   return (
     <div className="lg:col-span-7 bg-white rounded-xl border border-slate-200 p-5 flex flex-col justify-between">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-100">
-        <div className="flex items-center gap-2">
-          <TrendingUp className="w-4 h-4 text-slate-500" />
-          <h3 className="text-sm font-bold text-slate-900">
-            Progression mensuelle &amp; avancement cumulé
-          </h3>
-          <p className="text-xs text-slate-500 mt-0.5">
-            Tâches regroupées par échéance · taux calculé hors tâches annulées.
-          </p>
-        </div>
-        <div className="flex items-center gap-4 text-[11px] text-slate-500">
-          <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
-            <span className="w-2.5 h-2.5 rounded-xs bg-slate-300" aria-hidden="true" />
-            Planifiées
-          </span>
-          <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
-            <span className="w-2.5 h-2.5 rounded-xs bg-emerald-600" aria-hidden="true" />
-            Terminées
-          </span>
-          <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
-            <span className="w-3 h-0.5 bg-blue-600" aria-hidden="true" />
-            Cumul (%)
-          </span>
+        <div className="flex min-w-0 items-start gap-2">
+          <TrendingUp className="mt-0.5 h-4 w-4 shrink-0 text-slate-500" />
+          <div className="min-w-0">
+            <h3 className="text-sm font-bold text-slate-900">
+              Progression mensuelle &amp; avancement cumulé
+            </h3>
+            <p className="mt-0.5 text-xs text-slate-500">
+              Tâches regroupées par échéance · taux calculé hors tâches annulées.
+            </p>
+          </div>
         </div>
       </div>
 
@@ -85,7 +73,7 @@ export const MonthlyProgressChart: React.FC<MonthlyProgressChartProps> = ({ task
         <div className="mt-4 relative flex-1 flex flex-col justify-center">
           <svg
             viewBox={`0 0 ${chartW} ${chartH}`}
-            className="w-full h-48 overflow-visible"
+            className="h-44 w-full overflow-visible sm:h-48"
             role="img"
             aria-label="Graphique de progression mensuelle et taux d'avancement cumulé"
           >
@@ -174,6 +162,8 @@ export const MonthlyProgressChart: React.FC<MonthlyProgressChartProps> = ({ task
                     height={Math.max(plannedH, bucket.plannedDue > 0 ? 3 : 0)}
                     fill="#CBD5E1"
                     rx="2"
+                    className="chart-bar-grow"
+                    style={{ animationDelay: `${idx * 45}ms` }}
                   />
 
                   {/* Completed bar */}
@@ -184,6 +174,8 @@ export const MonthlyProgressChart: React.FC<MonthlyProgressChartProps> = ({ task
                     height={Math.max(completedH, bucket.completedInMonth > 0 ? 3 : 0)}
                     fill="#16A34A"
                     rx="2"
+                    className="chart-bar-grow"
+                    style={{ animationDelay: `${idx * 45 + 35}ms` }}
                   />
 
                   {/* X-axis month label */}
@@ -202,16 +194,23 @@ export const MonthlyProgressChart: React.FC<MonthlyProgressChartProps> = ({ task
             })}
 
             {/* Cumulative Progress Area + Line */}
-            {areaPath && <path d={areaPath} fill="url(#sgpProgressArea)" className="pointer-events-none" />}
+            {areaPath && (
+              <path
+                d={areaPath}
+                fill="url(#sgpProgressArea)"
+                className="chart-area-enter pointer-events-none"
+              />
+            )}
             {linePath && (
               <path
                 d={linePath}
+                pathLength={1}
                 fill="none"
                 stroke="#2563EB"
                 strokeWidth="2.25"
                 strokeLinecap="round"
                 strokeLinejoin="round"
-                className="pointer-events-none"
+                className="chart-line-draw pointer-events-none"
               />
             )}
 
@@ -227,11 +226,27 @@ export const MonthlyProgressChart: React.FC<MonthlyProgressChartProps> = ({ task
                   fill="#FFFFFF"
                   stroke="#2563EB"
                   strokeWidth={isHovered ? 2.5 : 2}
-                  className="transition-all duration-150 pointer-events-none"
+                  className="chart-point-enter transition-all duration-150 pointer-events-none"
+                  style={{ animationDelay: `${pt.idx * 45 + 180}ms` }}
                 />
               );
             })}
           </svg>
+
+          <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-slate-100 pb-2.5 text-[11px] text-slate-500">
+            <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+              <span className="h-2.5 w-2.5 rounded-xs bg-slate-300" aria-hidden="true" />
+              Planifiées
+            </span>
+            <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+              <span className="h-2.5 w-2.5 rounded-xs bg-emerald-600" aria-hidden="true" />
+              Terminées
+            </span>
+            <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+              <span className="h-0.5 w-3 bg-blue-600" aria-hidden="true" />
+              Cumul (%)
+            </span>
+          </div>
 
           {/* Interactive Month Detail Footer Bar */}
           <div className="mt-2 pt-2.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 min-h-28px">

@@ -145,28 +145,28 @@ export const TeamWorkloadChart: React.FC<TeamWorkloadChartProps> = ({
                         {wTermine > 0 && (
                           <div
                             style={{ width: `${wTermine}%` }}
-                            className="h-full bg-emerald-600 transition-all duration-150"
+                            className="chart-bar-fill h-full bg-emerald-600 transition-all duration-150"
                             title={`Terminées : ${Math.round(wTermine)}%`}
                           />
                         )}
                         {wEnCours > 0 && (
                           <div
                             style={{ width: `${wEnCours}%` }}
-                            className="h-full bg-blue-600 transition-all duration-150"
+                            className="chart-bar-fill h-full bg-blue-600 transition-all duration-150"
                             title={`En cours : ${Math.round(wEnCours)}%`}
                           />
                         )}
                         {wRetard > 0 && (
                           <div
                             style={{ width: `${wRetard}%` }}
-                            className="h-full bg-rose-600 transition-all duration-150"
+                            className="chart-bar-fill h-full bg-rose-600 transition-all duration-150"
                             title={`En retard : ${Math.round(wRetard)}%`}
                           />
                         )}
                         {wAnnule > 0 && (
                           <div
                             style={{ width: `${wAnnule}%` }}
-                            className="h-full bg-slate-300 transition-all duration-150"
+                            className="chart-bar-fill h-full bg-slate-300 transition-all duration-150"
                             title={`Annulées : ${Math.round(wAnnule)}%`}
                           />
                         )}

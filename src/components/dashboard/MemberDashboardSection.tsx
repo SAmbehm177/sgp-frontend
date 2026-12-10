@@ -95,7 +95,7 @@ export const MemberDashboardSection: React.FC<MemberDashboardSectionProps> = ({
   };
 
   return (
-    <div className="space-y-6">
+    <div className="dashboard-stagger space-y-6">
       {/* Top Banner — Membre / Collaborateur */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200">
         <div>
@@ -115,10 +115,10 @@ export const MemberDashboardSection: React.FC<MemberDashboardSectionProps> = ({
       </div>
 
       {/* Member KPI Row (Strictly Personal Scope) */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="dashboard-kpis grid grid-cols-2 lg:grid-cols-4 gap-4">
         <div
           onClick={() => onNavigate('mes-taches', { filter: 'en_cours' })}
-          className="bg-white p-4 rounded-xl border border-slate-200 hover:border-slate-300 transition-colors cursor-pointer"
+          className="motion-lift bg-white p-4 rounded-xl border border-slate-200 hover:border-slate-300 transition-colors cursor-pointer"
         >
           <div className="flex items-center justify-between">
             <span className="text-xs font-medium text-slate-500">Mes tâches en cours</span>
@@ -131,7 +131,7 @@ export const MemberDashboardSection: React.FC<MemberDashboardSectionProps> = ({
 
         <div
           onClick={() => onNavigate('mes-taches', { filter: 'termine' })}
-          className="bg-white p-4 rounded-xl border border-slate-200 hover:border-slate-300 transition-colors cursor-pointer"
+          className="motion-lift bg-white p-4 rounded-xl border border-slate-200 hover:border-slate-300 transition-colors cursor-pointer"
         >
           <div className="flex items-center justify-between">
             <span className="text-xs font-medium text-slate-500">Mon avancement</span>
@@ -148,7 +148,7 @@ export const MemberDashboardSection: React.FC<MemberDashboardSectionProps> = ({
 
         <div
           onClick={() => onNavigate('mes-taches', { filter: 'overdue' })}
-          className="bg-white p-4 rounded-xl border border-slate-200 hover:border-slate-300 transition-colors cursor-pointer"
+          className="motion-lift bg-white p-4 rounded-xl border border-slate-200 hover:border-slate-300 transition-colors cursor-pointer"
         >
           <div className="flex items-center justify-between">
             <span className="text-xs font-medium text-slate-500">Mes tâches en retard</span>
@@ -163,7 +163,7 @@ export const MemberDashboardSection: React.FC<MemberDashboardSectionProps> = ({
 
         <div
           onClick={() => onNavigate('projets')}
-          className="bg-white p-4 rounded-xl border border-slate-200 hover:border-slate-300 transition-colors cursor-pointer"
+          className="motion-lift bg-white p-4 rounded-xl border border-slate-200 hover:border-slate-300 transition-colors cursor-pointer"
         >
           <div className="flex items-center justify-between">
             <span className="text-xs font-medium text-slate-500">Projets affectés</span>

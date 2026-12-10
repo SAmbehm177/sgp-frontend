@@ -115,7 +115,7 @@ export const ChefProjectsDonut: React.FC<ChefProjectsDonutProps> = ({
                   stroke="#F1F5F9"
                   strokeWidth={donutStroke}
                 />
-                {projectDonutData.segments.map((seg) => {
+                {projectDonutData.segments.map((seg, index) => {
                   if (seg.count === 0) return null;
                   const fraction = seg.count / projectDonutData.total;
                   const segLen = fraction * donutCircumference;
@@ -138,7 +138,8 @@ export const ChefProjectsDonut: React.FC<ChefProjectsDonutProps> = ({
                       strokeDashoffset={dashOffset}
                       strokeLinecap="butt"
                       opacity={isDimmed ? 0.3 : 1}
-                      className="transition-all duration-150 cursor-pointer"
+                      className="chart-donut-enter transition-all duration-150 cursor-pointer"
+                      style={{ animationDelay: `${index * 70}ms` }}
                       onMouseEnter={() => setHoveredSegment(seg.key)}
                       onMouseLeave={() => setHoveredSegment(null)}
                       onClick={() => navigateDonutScope('taches')}
@@ -169,7 +170,7 @@ export const ChefProjectsDonut: React.FC<ChefProjectsDonutProps> = ({
                   onMouseEnter={() => setHoveredSegment(seg.key)}
                   onMouseLeave={() => setHoveredSegment(null)}
                   onClick={() => navigateDonutScope('taches')}
-                  className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs transition-colors text-left ${
+                  className={`touch-target w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs transition-colors text-left ${
                     hoveredSegment === seg.key ? 'bg-slate-50' : 'hover:bg-slate-50'
                   }`}
                 >

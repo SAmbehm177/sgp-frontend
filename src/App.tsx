@@ -129,24 +129,29 @@ function AppContent() {
           breadcrumbs={construireFilAriane(route, projetTitre, navigate)}
         />
 
-        <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto">
-          {name === 'dashboard' && <DashboardView onNavigate={navigate} />}
-          {name === 'projets' && <ProjectsListView onNavigate={navigate} />}
-          {name === 'projects-new' && isAdmin && (
-            <ProjectsListView onNavigate={navigate} openCreateImmediately />
-          )}
-          {name === 'project-detail' && params.id !== undefined && (
-            <ProjectDetailView
-              projetId={params.id}
-              initialTab={params.tab ?? 'vue-ensemble'}
-              onNavigate={navigate}
-              onTitreChange={(id, titre) => setProjetTitre({ id, titre })}
-            />
-          )}
-          {name === 'mes-taches' && <MyTasksView onNavigate={navigate} initialFilter={params.filter} />}
-          {name === 'notifications' && <NotificationsView onNavigate={navigate} />}
-          {name === 'administration' && <AdminView />}
-          {name === 'profile' && <ProfileView onNavigate={navigate} />}
+        <main className="flex-1 p-3 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto">
+          <div
+            key={`${name}-${params.id ?? ''}-${params.tab ?? ''}`}
+            className="page-enter"
+          >
+            {name === 'dashboard' && <DashboardView onNavigate={navigate} />}
+            {name === 'projets' && <ProjectsListView onNavigate={navigate} />}
+            {name === 'projects-new' && isAdmin && (
+              <ProjectsListView onNavigate={navigate} openCreateImmediately />
+            )}
+            {name === 'project-detail' && params.id !== undefined && (
+              <ProjectDetailView
+                projetId={params.id}
+                initialTab={params.tab ?? 'vue-ensemble'}
+                onNavigate={navigate}
+                onTitreChange={(id, titre) => setProjetTitre({ id, titre })}
+              />
+            )}
+            {name === 'mes-taches' && <MyTasksView onNavigate={navigate} initialFilter={params.filter} />}
+            {name === 'notifications' && <NotificationsView onNavigate={navigate} />}
+            {name === 'administration' && <AdminView />}
+            {name === 'profile' && <ProfileView onNavigate={navigate} />}
+          </div>
         </main>
       </div>
     </div>

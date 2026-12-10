@@ -163,9 +163,90 @@ export const AdminView: React.FC = () => {
             </div>
           </div>
 
-          <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
-            <div className="overflow-x-auto">
-              <table className="w-full text-left text-xs border-collapse">
+          <div className="space-y-3 sm:hidden">
+            {filtered.length === 0 ? (
+              <p className="rounded-xl border border-slate-200 bg-white py-10 text-center text-xs text-slate-400">
+                Aucun compte ne correspond à votre recherche.
+              </p>
+            ) : (
+              filtered.map((u) => {
+                const estMoi = u.id === moi?.id;
+
+                return (
+                  <article key={u.id} className="rounded-xl border border-slate-200 bg-white p-4">
+                    <div className="flex items-center gap-3">
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-100 text-sm font-bold text-brand-800">
+                        {initiale(u.name)}
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <h2 className="truncate text-sm font-semibold text-slate-900">
+                          {u.name}
+                          {estMoi && <span className="ml-1 text-xs font-normal text-slate-400">(vous)</span>}
+                        </h2>
+                        <p className="truncate text-xs text-slate-500">{u.email}</p>
+                      </div>
+                      <span
+                        className={`inline-flex shrink-0 items-center gap-1.5 rounded-md border px-2 py-0.5 text-[11px] font-semibold ${
+                          u.is_active
+                            ? 'border-emerald-200 bg-emerald-50 text-emerald-800'
+                            : 'border-rose-200 bg-rose-50 text-rose-800'
+                        }`}
+                      >
+                        <span className={`h-1.5 w-1.5 rounded-full ${u.is_active ? 'bg-emerald-500' : 'bg-rose-500'}`} />
+                        {u.is_active ? 'Actif' : 'Désactivé'}
+                      </span>
+                    </div>
+
+                    <dl className="mt-4 grid grid-cols-2 gap-x-3 gap-y-3 border-t border-slate-100 pt-3 text-xs">
+                      <div className="min-w-0">
+                        <dt className="text-[10px] uppercase tracking-wide text-slate-400">Matricule</dt>
+                        <dd className="mt-0.5 truncate font-mono text-slate-700">{u.matricule || '—'}</dd>
+                      </div>
+                      <div className="min-w-0">
+                        <dt className="text-[10px] uppercase tracking-wide text-slate-400">Poste</dt>
+                        <dd className="mt-0.5 truncate text-slate-700">{u.poste || '—'}</dd>
+                      </div>
+                      <div>
+                        <dt className="text-[10px] uppercase tracking-wide text-slate-400">Rôle</dt>
+                        <dd className="mt-0.5 text-slate-700">{u.role === 'admin' ? 'Administrateur' : 'Membre'}</dd>
+                      </div>
+                      <div>
+                        <dt className="text-[10px] uppercase tracking-wide text-slate-400">Compte créé le</dt>
+                        <dd className="mt-0.5 font-mono text-slate-700">{formatJour(u.created_at.slice(0, 10))}</dd>
+                      </div>
+                    </dl>
+
+                    <div className="mt-3 flex justify-end border-t border-slate-100 pt-3">
+                      <button
+                        onClick={() => {
+                          setActionError(null);
+                          setCible(u);
+                        }}
+                        disabled={estMoi}
+                        title={estMoi ? 'Vous ne pouvez pas modifier votre propre compte.' : undefined}
+                        className={`min-h-10 rounded-lg border px-3 text-xs font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${
+                          u.is_active
+                            ? 'border-rose-200 text-rose-700 hover:bg-rose-50'
+                            : 'border-brand-200 text-brand-800 hover:bg-brand-50'
+                        }`}
+                      >
+                        {u.is_active ? 'Désactiver le compte' : 'Réactiver le compte'}
+                      </button>
+                    </div>
+                  </article>
+                );
+              })
+            )}
+          </div>
+
+          <div className="hidden overflow-hidden rounded-xl border border-slate-200 bg-white sm:block">
+            <div
+              className="responsive-table-scroll"
+              role="region"
+              aria-label="Tableau des utilisateurs, défilement horizontal possible"
+              tabIndex={0}
+            >
+              <table className="min-w-[860px] w-full text-left text-xs border-collapse">
                 <thead>
                   <tr className="bg-slate-50/80 border-b border-slate-200 text-slate-500 font-medium">
                     <th className="py-3 px-4">Utilisateur</th>

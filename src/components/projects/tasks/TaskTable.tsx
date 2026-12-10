@@ -17,7 +17,7 @@ interface TaskTableProps {
   onDelete: (t: Tache) => void;
 }
 
-const iconButton = 'p-1.5 rounded-lg transition-colors disabled:opacity-40 disabled:cursor-not-allowed';
+const iconButton = 'touch-target p-1.5 rounded-lg transition-colors disabled:opacity-40 disabled:cursor-not-allowed';
 
 /** Tableau des tâches avec les actions (statut, modification, suppression). */
 export const TaskTable: React.FC<TaskTableProps> = ({
@@ -34,9 +34,14 @@ export const TaskTable: React.FC<TaskTableProps> = ({
   const estEnRetard = (t: Tache) => tacheEnRetard(t, today);
 
   return (
-    <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
-      <div className="overflow-x-auto">
-        <table className="w-full text-left text-xs border-collapse">
+    <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
+      <div
+        className="responsive-table-scroll"
+        role="region"
+        aria-label="Tableau des tâches, défilement horizontal possible"
+        tabIndex={0}
+      >
+        <table className="responsive-card-table min-w-[760px] w-full text-left text-xs border-collapse">
           <thead>
             <tr className="bg-slate-50/80 border-b border-slate-200 text-slate-500 font-medium">
               <th className="py-3 px-4">Tâche</th>
@@ -50,7 +55,7 @@ export const TaskTable: React.FC<TaskTableProps> = ({
           <tbody className="divide-y divide-slate-100 text-slate-700">
             {filtered.length === 0 ? (
               <tr>
-                <td colSpan={6} className="py-10 text-center text-slate-400">
+                <td colSpan={6} className="mobile-table-empty py-10 text-center text-slate-400">
                   Aucune tâche ne correspond aux critères de sélection.
                 </td>
               </tr>
@@ -64,18 +69,18 @@ export const TaskTable: React.FC<TaskTableProps> = ({
                     key={t.id}
                     className={`hover:bg-slate-50/80 transition-colors ${retard ? 'bg-rose-50/30' : ''}`}
                   >
-                    <td className="py-3 px-4 max-w-xs">
+                    <td data-label="Tâche" className="py-3 px-4 max-w-xs">
                       <div className="font-semibold text-slate-900 leading-tight">{t.titre}</div>
                       {t.description && (
                         <div className="text-[11px] text-slate-500 mt-0.5 line-clamp-1">{t.description}</div>
                       )}
                     </td>
 
-                    <td className="py-3 px-4">
+                    <td data-label="Priorité" className="py-3 px-4">
                       <TaskPriorityBadge priority={t.priorite} />
                     </td>
 
-                    <td className="py-3 px-4">
+                    <td data-label="Responsable" className="py-3 px-4">
                       <div className="flex items-center gap-1.5 font-medium text-slate-800">
                         <User className="w-3.5 h-3.5 text-slate-400" />
                         <span>
@@ -85,6 +90,7 @@ export const TaskTable: React.FC<TaskTableProps> = ({
                     </td>
 
                     <td
+                      data-label="Échéance"
                       className={`py-3 px-4 font-mono tabular-nums whitespace-nowrap ${
                         retard ? 'text-rose-700 font-semibold' : 'text-slate-600'
                       }`}
@@ -92,11 +98,11 @@ export const TaskTable: React.FC<TaskTableProps> = ({
                       {formatJour(t.date_echeance)}
                     </td>
 
-                    <td className="py-3 px-4">
+                    <td data-label="Statut" className="py-3 px-4">
                       <TaskStatusBadge status={t.statut} isOverdue={retard} />
                     </td>
 
-                    <td className="py-3 px-4">
+                    <td data-label="Actions" className="py-3 px-4">
                       <div className="flex items-center justify-end gap-0.5">
                         {peutStatut && t.statut === 'en_cours' && (
                           <>

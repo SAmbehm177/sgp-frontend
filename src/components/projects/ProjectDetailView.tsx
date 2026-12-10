@@ -366,7 +366,7 @@ export const ProjectDetailView: React.FC<ProjectDetailViewProps> = ({
               <button
                 key={t.id}
                 onClick={() => setActiveTab(t.id)}
-                className={`py-3 text-xs font-medium border-b-2 transition-colors flex items-center gap-1.5 whitespace-nowrap ${
+                className={`touch-target py-3 text-xs font-medium border-b-2 transition-colors flex items-center gap-1.5 whitespace-nowrap ${
                   actif
                     ? 'border-brand-800 text-brand-800 font-semibold'
                     : 'border-transparent text-slate-500 hover:text-slate-700'

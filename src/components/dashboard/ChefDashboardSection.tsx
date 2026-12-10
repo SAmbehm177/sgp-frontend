@@ -68,7 +68,7 @@ export const ChefDashboardSection: React.FC<ChefDashboardSectionProps> = ({
   );
 
   return (
-    <div className="space-y-6">
+    <div className="dashboard-stagger space-y-6">
       <ChefBanner userName={userName} onNavigate={onNavigate} />
 
       <ChefKpiRow

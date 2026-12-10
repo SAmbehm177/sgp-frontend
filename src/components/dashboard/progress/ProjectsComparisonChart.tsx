@@ -290,7 +290,7 @@ export const ProjectsComparisonChart: React.FC<ProjectsComparisonChartProps> = (
                 <div className="flex items-stretch gap-3">
                   {/* Y-Axis Labels */}
                   <div className="w-10 shrink-0 pt-6">
-                    <div className="h-56 flex flex-col justify-between items-end pr-1 text-[10px] font-mono tabular-nums text-slate-400 select-none">
+                    <div className="h-48 flex flex-col justify-between items-end pr-1 text-[10px] font-mono tabular-nums text-slate-400 select-none sm:h-56">
                       {yTicks.map((tick) => (
                         <span key={tick} className="leading-none -translate-y-1">
                           {projectBarMode === 'rate' ? `${tick}%` : tick}
@@ -302,7 +302,7 @@ export const ProjectsComparisonChart: React.FC<ProjectsComparisonChartProps> = (
                   {/* Plot Area + Horizontal Scroll Wrapper */}
                   <div className="flex-1 overflow-x-auto">
                     <div className="min-w-[320px] pt-6">
-                      <div className="relative h-56 border-b border-slate-200">
+                      <div className="relative h-48 border-b border-slate-200 sm:h-56">
                         {[25, 50, 75, 100].map((pctLine) => (
                           <div
                             key={pctLine}
@@ -350,7 +350,7 @@ export const ProjectsComparisonChart: React.FC<ProjectsComparisonChartProps> = (
                                       height: `${heightPct}%`,
                                       minHeight: bar.count > 0 ? '4px' : '2px',
                                     }}
-                                    className={`w-full rounded-t-md transition-all duration-200 ${
+                                    className={`chart-bar-grow w-full rounded-t-md transition-all duration-200 ${
                                       bar.count === 0 ? 'bg-slate-200' : bar.color
                                     } ${isHovered ? 'brightness-110' : ''}`}
                                   />
@@ -453,9 +453,9 @@ export const ProjectsComparisonChart: React.FC<ProjectsComparisonChartProps> = (
             : null;
 
         return (
-          <div className="mt-3">
+          <div className="mt-3 flex flex-col">
             {/* Legend Row */}
-            <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
+            <div className="order-2 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500 sm:order-1">
               {projectBarMode === 'rate' ? (
                 <div className="flex flex-wrap items-center gap-4">
                   <span className="inline-flex items-center gap-1.5">
@@ -496,10 +496,10 @@ export const ProjectsComparisonChart: React.FC<ProjectsComparisonChartProps> = (
               </span>
             </div>
 
-            <div className="mt-4 flex items-stretch gap-3">
+            <div className="order-1 mt-4 flex items-stretch gap-3 sm:order-2">
               {/* Y-Axis Labels */}
               <div className="w-10 shrink-0 pt-6">
-                <div className="h-56 flex flex-col justify-between items-end pr-1 text-[10px] font-mono tabular-nums text-slate-400 select-none">
+                <div className="h-48 flex flex-col justify-between items-end pr-1 text-[10px] font-mono tabular-nums text-slate-400 select-none sm:h-56">
                   {yTicks.map((tick) => (
                     <span key={tick} className="leading-none -translate-y-1">
                       {projectBarMode === 'rate' ? `${tick}%` : tick}
@@ -512,7 +512,7 @@ export const ProjectsComparisonChart: React.FC<ProjectsComparisonChartProps> = (
               <div className="flex-1 overflow-x-auto">
                 <div className="min-w-360px pt-6">
                   {/* Chart Bars Plot Box */}
-                  <div className="relative h-56 border-b border-slate-200">
+                  <div className="relative h-48 border-b border-slate-200 sm:h-56">
                     {/* Horizontal Gridlines */}
                     {[25, 50, 75, 100].map((pctLine) => (
                       <div
@@ -580,7 +580,7 @@ export const ProjectsComparisonChart: React.FC<ProjectsComparisonChartProps> = (
                                     height: `${rate}%`,
                                     minHeight: rate > 0 ? '4px' : '2px',
                                   }}
-                                  className={`w-full rounded-t-md transition-all duration-200 ${
+                                  className={`chart-bar-grow w-full rounded-t-md transition-all duration-200 ${
                                     rate === 0 ? 'bg-slate-200' : rateBarColor
                                   } ${isHovered ? 'brightness-110' : ''}`}
                                 />
@@ -608,7 +608,7 @@ export const ProjectsComparisonChart: React.FC<ProjectsComparisonChartProps> = (
                                           height: `${barPct}%`,
                                           minHeight: s.value > 0 ? '4px' : '0px',
                                         }}
-                                        className={`w-full rounded-t-sm transition-all duration-200 ${s.color}`}
+                                        className={`chart-bar-grow w-full rounded-t-sm transition-all duration-200 ${s.color}`}
                                       />
                                     </div>
                                   );

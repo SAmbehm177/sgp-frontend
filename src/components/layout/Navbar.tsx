@@ -91,25 +91,28 @@ export const Navbar: React.FC<NavbarProps> = ({
               setShowNotifs(!showNotifs);
               setShowUserMenu(false);
             }}
-            className="relative p-2 text-slate-500 hover:text-slate-800 hover:bg-slate-100 rounded-lg transition-colors"
+            className="touch-target relative p-2 text-slate-500 hover:text-slate-800 hover:bg-slate-100 rounded-lg transition-colors"
             aria-label={unreadCount > 0 ? `Notifications (${unreadCount} non lues)` : 'Notifications'}
           >
-            <Bell className="w-4 h-4" />
+            <Bell
+              key={unreadCount > 0 ? unreadCount : 'idle'}
+              className={`w-4 h-4 ${unreadCount > 0 ? 'bell-ring' : ''}`}
+            />
             {unreadCount > 0 && (
-              <span className="absolute -top-0.5 -right-0.5 min-w-16px h-4 px-1 rounded-full bg-brand-800 text-white text-[10px] font-bold tabular-nums flex items-center justify-center">
+              <span className="badge-enter absolute -top-0.5 -right-0.5 min-w-16px h-4 px-1 rounded-full bg-brand-800 text-white text-[10px] font-bold tabular-nums flex items-center justify-center">
                 {unreadCount > 99 ? '99+' : unreadCount}
               </span>
             )}
           </button>
 
           {showNotifs && (
-            <div className="absolute right-0 mt-2 w-80 sm:w-96 max-w-[calc(100vw-2rem)] bg-white rounded-xl shadow-xl border border-slate-200 z-40 overflow-hidden">
+            <div className="popover-enter fixed left-3 right-3 top-[4.5rem] z-40 max-h-[calc(100dvh-5rem)] overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xl sm:absolute sm:left-auto sm:right-0 sm:top-auto sm:mt-2 sm:max-h-none sm:w-96 sm:max-w-[calc(100vw-2rem)]">
               <div className="flex items-center justify-between px-4 py-3 border-b border-slate-100">
                 <h2 className="text-xs font-bold text-slate-900">Notifications</h2>
                 {unreadCount > 0 && (
                   <button
                     onClick={() => markAllAsRead()}
-                    className="text-[11px] font-medium text-brand-800 hover:text-brand-950"
+                    className="touch-target text-[11px] font-medium text-brand-800 hover:text-brand-950"
                   >
                     Tout marquer comme lu
                   </button>
@@ -128,7 +131,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               {notifications.length === 0 ? (
                 <p className="px-4 py-8 text-center text-xs text-slate-500">Aucune notification.</p>
               ) : (
-                <div className="max-h-96 overflow-y-auto divide-y divide-slate-100">
+                <div className="max-h-[calc(100dvh-13rem)] overflow-y-auto divide-y divide-slate-100 sm:max-h-96">
                   {notifications.slice(0, 6).map((n) => (
                     <button
                       key={n.id}
@@ -170,7 +173,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               setShowUserMenu(!showUserMenu);
               setShowNotifs(false);
             }}
-            className="flex items-center gap-2 p-1.5 rounded-lg hover:bg-slate-100 transition-colors"
+            className="touch-target flex items-center gap-2 p-1.5 rounded-lg hover:bg-slate-100 transition-colors"
           >
             <div className="w-7 h-7 rounded-full bg-brand-800 text-white flex items-center justify-center font-bold text-xs uppercase">
               {user?.name.charAt(0) || 'U'}
@@ -185,7 +188,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           </button>
 
           {showUserMenu && (
-            <div className="absolute right-0 mt-2 w-56 bg-white rounded-xl shadow-xl border border-slate-200 py-1.5 z-40">
+            <div className="popover-enter fixed left-3 right-3 top-[4.5rem] z-40 rounded-xl border border-slate-200 bg-white py-1.5 shadow-xl sm:absolute sm:left-auto sm:right-0 sm:top-auto sm:mt-2 sm:w-56">
               <div className="px-4 py-2 border-b border-slate-100 sm:hidden">
                 <p className="text-xs font-semibold text-slate-900">{user?.name}</p>
                 <p className="text-[11px] text-slate-500">{user?.email}</p>
@@ -196,7 +199,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   onNavigate('profile');
                   setShowUserMenu(false);
                 }}
-                className="w-full px-4 py-2 text-left text-xs text-slate-700 hover:bg-slate-50 flex items-center gap-2 transition-colors"
+                className="touch-target w-full px-4 py-2 text-left text-xs text-slate-700 hover:bg-slate-50 flex items-center gap-2 transition-colors"
               >
                 <UserIcon className="w-4 h-4 text-slate-400" />
                 Mon profil
@@ -209,7 +212,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   logout();
                   setShowUserMenu(false);
                 }}
-                className="w-full px-4 py-2 text-left text-xs text-rose-600 hover:bg-rose-50 flex items-center gap-2 transition-colors"
+                className="touch-target w-full px-4 py-2 text-left text-xs text-rose-600 hover:bg-rose-50 flex items-center gap-2 transition-colors"
               >
                 <LogOut className="w-4 h-4 text-rose-500" />
                 Se déconnecter

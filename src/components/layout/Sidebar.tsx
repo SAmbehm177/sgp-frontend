@@ -45,7 +45,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
       {/* Fond sombre (mobile) */}
       {isOpen && (
         <div
-          className="fixed inset-0 z-40 bg-slate-900/10 backdrop-blur-[1px] lg:hidden"
+          className="backdrop-enter fixed inset-0 z-40 bg-slate-900/10 backdrop-blur-[1px] lg:hidden"
           onClick={onClose}
           aria-hidden="true"
         />
@@ -69,7 +69,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 text-slate-400 hover:text-slate-700 rounded-lg lg:hidden"
+            className="touch-target p-1.5 text-slate-400 hover:text-slate-700 rounded-lg lg:hidden"
             aria-label="Fermer le menu"
           >
             <X className="w-5 h-5" />
@@ -97,7 +97,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   onNavigate(item.id);
                   onClose();
                 }}
-                className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-xs font-medium transition-colors ${
+                className={`touch-target nav-link-motion w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-xs font-medium transition-colors ${
                   isActive
                     ? 'bg-brand-100 text-brand-800 shadow-sm border border-brand-200'
                     : 'text-slate-600 hover:bg-white hover:text-slate-900'
@@ -109,7 +109,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 </span>
                   {item.id === 'notifications' && unreadCount > 0 && (
                 <span
-                  className={`px-1.5 py-0.5 text-[10px] font-bold tabular-nums rounded-full ${
+                  className={`badge-enter px-1.5 py-0.5 text-[10px] font-bold tabular-nums rounded-full ${
                     isActive ? 'bg-white text-brand-800' : 'bg-brand-600 text-white'
                   }`}
                 >

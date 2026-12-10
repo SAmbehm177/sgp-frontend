@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { TaskStatus, TaskPriority, ProjectStatus, MemberStatus } from '../../types/sgp';
 
 export const ProjectStatusBadge: React.FC<{ status: ProjectStatus; className?: string }> = ({
@@ -40,9 +40,30 @@ export const TaskStatusBadge: React.FC<{
   isOverdue?: boolean;
   className?: string;
 }> = ({ status, isOverdue = false, className = '' }) => {
+  const statusKey = `${status}:${isOverdue}`;
+  const previousStatus = useRef(statusKey);
+  const [animationKey, setAnimationKey] = useState(0);
+  const [isAnimating, setIsAnimating] = useState(false);
+
+  useEffect(() => {
+    if (previousStatus.current === statusKey) return;
+
+    previousStatus.current = statusKey;
+    setAnimationKey((key) => key + 1);
+    setIsAnimating(true);
+
+    const timeout = window.setTimeout(() => setIsAnimating(false), 650);
+    return () => window.clearTimeout(timeout);
+  }, [statusKey]);
+
+  const statusAnimation = isAnimating ? 'task-status-change' : '';
+
   if (isOverdue && status === 'en_cours') {
     return (
-      <span className={`inline-flex items-center gap-1 whitespace-nowrap ${className}`}>
+      <span
+        key={animationKey}
+        className={`inline-flex items-center gap-1 whitespace-nowrap ${statusAnimation} ${className}`}
+      >
         <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-xs font-medium rounded-md border bg-amber-50/80 text-amber-800 border-amber-200/70">
           En cours
         </span>
@@ -76,7 +97,8 @@ export const TaskStatusBadge: React.FC<{
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 text-xs font-medium rounded-md border ${current.bgClass} ${className} whitespace-nowrap`}
+      key={animationKey}
+      className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 text-xs font-medium rounded-md border ${current.bgClass} ${statusAnimation} ${className} whitespace-nowrap`}
     >
       {current.label}
     </span>

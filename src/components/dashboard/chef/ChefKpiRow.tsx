@@ -26,10 +26,10 @@ export const ChefKpiRow: React.FC<ChefKpiRowProps> = ({
   const firstOverdueProjetId = teamOverdueTasks[0]?.projet_id ?? managedProjects[0]?.id;
 
   return (
-    <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+    <div className="dashboard-kpis grid grid-cols-2 lg:grid-cols-4 gap-4">
       <div
         onClick={() => onNavigate('projets')}
-        className="bg-white p-4 rounded-xl border border-slate-200 hover:border-slate-300 transition-colors cursor-pointer"
+        className="motion-lift bg-white p-4 rounded-xl border border-slate-200 hover:border-slate-300 transition-colors cursor-pointer"
       >
         <div className="flex items-center justify-between">
           <span className="text-xs font-medium text-slate-500">Projets pilotés</span>
@@ -49,7 +49,7 @@ export const ChefKpiRow: React.FC<ChefKpiRowProps> = ({
             onNavigate('project-detail', { id: managedProjects[0].id, tab: 'taches' });
           }
         }}
-        className="bg-white p-4 rounded-xl border border-slate-200 hover:border-slate-300 transition-colors cursor-pointer"
+        className="motion-lift bg-white p-4 rounded-xl border border-slate-200 hover:border-slate-300 transition-colors cursor-pointer"
       >
         <div className="flex items-center justify-between">
           <span className="text-xs font-medium text-slate-500">Tâches d&apos;équipe en cours</span>
@@ -69,7 +69,7 @@ export const ChefKpiRow: React.FC<ChefKpiRowProps> = ({
             onNavigate('project-detail', { id: firstOverdueProjetId, tab: 'taches' });
           }
         }}
-        className="bg-white p-4 rounded-xl border border-slate-200 hover:border-slate-300 transition-colors cursor-pointer"
+        className="motion-lift bg-white p-4 rounded-xl border border-slate-200 hover:border-slate-300 transition-colors cursor-pointer"
       >
         <div className="flex items-center justify-between">
           <span className="text-xs font-medium text-slate-500">Retards d&apos;équipe</span>
@@ -85,7 +85,7 @@ export const ChefKpiRow: React.FC<ChefKpiRowProps> = ({
 
       <div
         onClick={() => onNavigate('mes-taches')}
-        className="bg-white p-4 rounded-xl border border-slate-200 hover:border-slate-300 transition-colors cursor-pointer"
+        className="motion-lift bg-white p-4 rounded-xl border border-slate-200 hover:border-slate-300 transition-colors cursor-pointer"
       >
         <div className="flex items-center justify-between">
           <span className="text-xs font-medium text-slate-500">Mes tâches assignées</span>

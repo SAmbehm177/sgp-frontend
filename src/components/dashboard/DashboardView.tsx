@@ -130,7 +130,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ onNavigate }) => {
   const completedProjectsCount = projets.filter((project) => project.statut === 'termine').length;
 
   return (
-    <div className="space-y-6">
+    <div className="dashboard-stagger space-y-6">
       {avertissementTronque}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200">
         <div>
@@ -144,11 +144,11 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ onNavigate }) => {
 
       </div>
 
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="dashboard-kpis grid grid-cols-2 lg:grid-cols-4 gap-4">
         <button
           type="button"
           onClick={() => onNavigate('projets')}
-          className="text-left bg-white p-4 rounded-xl border border-slate-200 hover:border-slate-300 transition-colors"
+          className="motion-lift text-left bg-white p-4 rounded-xl border border-slate-200 hover:border-slate-300 transition-colors"
         >
           <div className="flex items-center justify-between">
             <span className="text-xs font-medium text-slate-500">Projets actifs</span>
@@ -159,7 +159,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ onNavigate }) => {
         <button
           type="button"
           onClick={() => onNavigate('mes-taches', { filter: 'en_cours' })}
-          className="text-left bg-white p-4 rounded-xl border border-slate-200 hover:border-slate-300 transition-colors"
+          className="motion-lift text-left bg-white p-4 rounded-xl border border-slate-200 hover:border-slate-300 transition-colors"
         >
           <div className="flex items-center justify-between">
             <span className="text-xs font-medium text-slate-500">Tâches globales en cours</span>
@@ -170,7 +170,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ onNavigate }) => {
         <button
           type="button"
           onClick={() => onNavigate('mes-taches', { filter: 'overdue' })}
-          className="text-left bg-white p-4 rounded-xl border border-slate-200 hover:border-slate-300 transition-colors"
+          className="motion-lift text-left bg-white p-4 rounded-xl border border-slate-200 hover:border-slate-300 transition-colors"
         >
           <div className="flex items-center justify-between">
             <span className="text-xs font-medium text-slate-500">Tâches en retard</span>
@@ -181,7 +181,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ onNavigate }) => {
         <button
           type="button"
           onClick={() => onNavigate('projets')}
-          className="text-left bg-white p-4 rounded-xl border border-slate-200 hover:border-slate-300 transition-colors"
+          className="motion-lift text-left bg-white p-4 rounded-xl border border-slate-200 hover:border-slate-300 transition-colors"
         >
           <div className="flex items-center justify-between">
             <span className="text-xs font-medium text-slate-500">Projets terminés</span>
