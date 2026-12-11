@@ -495,6 +495,12 @@ class ApiService {
     return mapPersonnels(Array.isArray(raw) ? raw : (raw.data ?? []));
   }
 
+  public async isMatriculeAvailable(matricule: string): Promise<boolean> {
+    const params = new URLSearchParams({ matricule });
+    const raw = await this.request<Paginated<RawPersonnel>>(`/personnels?${params}`);
+    return raw.data.length === 0;
+  }
+
   // --- Administration du personnel (administrateur) ---
   // Fiches sans compte : GET /personnels?sans_acces=1
   public async getPersonnelSansAcces(): Promise<Personnel[]> {

@@ -23,7 +23,7 @@ export const TaskFilters: React.FC<TaskFiltersProps> = ({ filtres, onChange, mem
 
   return (
     <div className="bg-slate-50 p-3 rounded-xl border border-slate-200 flex flex-wrap gap-2.5 items-center justify-between text-xs">
-      <div className="relative flex-1 min-w-[200px]">
+      <div className="relative flex-1 min-w-50">
         <div className="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none text-slate-400">
           <Search className="w-3.5 h-3.5" />
         </div>

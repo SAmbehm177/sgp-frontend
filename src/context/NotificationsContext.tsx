@@ -1,6 +1,7 @@
-import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
+import React, { createContext, useContext, useState, useEffect, useCallback, useRef } from 'react';
 import { api } from '../services/api';
 import { NotificationItem } from '../types/sgp';
+import { playNotificationSound } from '../utils/notificationSound';
 import { useAuth } from './AuthContext';
 
 interface NotificationsContextType {
@@ -21,10 +22,18 @@ export const NotificationsProvider: React.FC<{ children: React.ReactNode }> = ({
   const [notifications, setNotifications] = useState<NotificationItem[]>([]);
   const [unreadCount, setUnreadCount] = useState(0);
   const [refreshError, setRefreshError] = useState<string | null>(null);
+  const knownNotificationIds = useRef<Set<string> | null>(null);
 
   const refresh = useCallback(async () => {
     try {
       const [liste, nonLues] = await Promise.all([api.getNotifications(), api.getUnreadCount()]);
+      const previousIds = knownNotificationIds.current;
+      const receivedUnreadNotification =
+        previousIds !== null && liste.some((notification) => !notification.lue && !previousIds.has(notification.id));
+      knownNotificationIds.current = new Set(liste.map((notification) => notification.id));
+
+      if (receivedUnreadNotification) playNotificationSound();
+
       setNotifications(liste);
       setUnreadCount(nonLues);
       setRefreshError(null);
@@ -40,6 +49,7 @@ export const NotificationsProvider: React.FC<{ children: React.ReactNode }> = ({
       setNotifications([]);
       setUnreadCount(0);
       setRefreshError(null);
+      knownNotificationIds.current = null;
       return;
     }
 

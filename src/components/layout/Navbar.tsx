@@ -95,8 +95,8 @@ export const Navbar: React.FC<NavbarProps> = ({
             aria-label={unreadCount > 0 ? `Notifications (${unreadCount} non lues)` : 'Notifications'}
           >
             <Bell
-              key={unreadCount > 0 ? unreadCount : 'idle'}
-              className={`w-4 h-4 ${unreadCount > 0 ? 'bell-ring' : ''}`}
+              key={`${unreadCount}-${showNotifs}`}
+              className={`w-4 h-4 ${unreadCount > 0 || showNotifs ? 'bell-ring' : ''}`}
             />
             {unreadCount > 0 && (
               <span className="badge-enter absolute -top-0.5 -right-0.5 min-w-16px h-4 px-1 rounded-full bg-brand-800 text-white text-[10px] font-bold tabular-nums flex items-center justify-center">
@@ -106,7 +106,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           </button>
 
           {showNotifs && (
-            <div className="popover-enter fixed left-3 right-3 top-[4.5rem] z-40 max-h-[calc(100dvh-5rem)] overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xl sm:absolute sm:left-auto sm:right-0 sm:top-auto sm:mt-2 sm:max-h-none sm:w-96 sm:max-w-[calc(100vw-2rem)]">
+            <div className="popover-enter fixed left-3 right-3 top-18 z-40 max-h-[calc(100dvh-5rem)] overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xl sm:absolute sm:left-auto sm:right-0 sm:top-auto sm:mt-2 sm:max-h-none sm:w-96 sm:max-w-[calc(100vw-2rem)]">
               <div className="flex items-center justify-between px-4 py-3 border-b border-slate-100">
                 <h2 className="text-xs font-bold text-slate-900">Notifications</h2>
                 {unreadCount > 0 && (
@@ -188,7 +188,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           </button>
 
           {showUserMenu && (
-            <div className="popover-enter fixed left-3 right-3 top-[4.5rem] z-40 rounded-xl border border-slate-200 bg-white py-1.5 shadow-xl sm:absolute sm:left-auto sm:right-0 sm:top-auto sm:mt-2 sm:w-56">
+            <div className="popover-enter fixed left-3 right-3 top-18 z-40 rounded-xl border border-slate-200 bg-white py-1.5 shadow-xl sm:absolute sm:left-auto sm:right-0 sm:top-auto sm:mt-2 sm:w-56">
               <div className="px-4 py-2 border-b border-slate-100 sm:hidden">
                 <p className="text-xs font-semibold text-slate-900">{user?.name}</p>
                 <p className="text-[11px] text-slate-500">{user?.email}</p>

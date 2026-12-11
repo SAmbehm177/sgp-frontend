@@ -41,7 +41,7 @@ export const TaskTable: React.FC<TaskTableProps> = ({
         aria-label="Liste des tâches et de leurs actions"
         tabIndex={0}
       >
-        <table className="responsive-card-table min-w-[760px] w-full text-left text-xs border-collapse">
+        <table className="responsive-card-table min-w-190 w-full text-left text-xs border-collapse">
           <thead>
             <tr className="bg-slate-50/80 border-b border-slate-200 text-slate-500 font-medium">
               <th className="py-3 px-4">Tâche</th>

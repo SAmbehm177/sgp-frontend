@@ -55,7 +55,7 @@ export const Modal: React.FC<ModalProps> = ({
       />
 
       <div
-        className={`relative flex h-full max-h-[100dvh] w-full flex-col overflow-hidden rounded-none border border-slate-200 bg-white text-left shadow-xl transition-all sm:h-auto sm:max-h-[calc(100dvh-2rem)] sm:rounded-xl ${maxWidthClasses[maxWidth]}`}
+        className={`relative flex h-full max-h-dvh w-full flex-col overflow-hidden rounded-none border border-slate-200 bg-white text-left shadow-xl transition-all sm:h-auto sm:max-h-[calc(100dvh-2rem)] sm:rounded-xl ${maxWidthClasses[maxWidth]}`}
       >
         {/* Header */}
         <div className="flex shrink-0 items-start justify-between border-b border-slate-100 p-4 sm:p-5">

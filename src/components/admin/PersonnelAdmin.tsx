@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useToast } from '../../context/ToastContext';
 import { api, toApiError } from '../../services/api';
 import { Personnel } from '../../types/sgp';
@@ -15,6 +15,8 @@ const LABEL = 'block text-xs font-medium text-slate-700 mb-1';
 
 const FICHE_VIDE = { prenom: '', nom: '', matricule: '', poste: '' };
 const ACCES_VIDE = { email: '', password: '' };
+type MatriculeCheckStatus = 'idle' | 'checking' | 'available' | 'taken' | 'unavailable';
+const MATRICULE_VERIFICATION_EN_COURS = 'Attendez la fin de la vérification du matricule.';
 
 export const PersonnelAdmin: React.FC<PersonnelAdminProps> = ({ onAccessGranted }) => {
   const toast = useToast();
@@ -27,6 +29,44 @@ export const PersonnelAdmin: React.FC<PersonnelAdminProps> = ({ onAccessGranted 
 
   const [isSaving, setIsSaving] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
+  const [matriculeCheckStatus, setMatriculeCheckStatus] = useState<MatriculeCheckStatus>('idle');
+
+  useEffect(() => {
+    if (!creation || personnelCree) {
+      setMatriculeCheckStatus('idle');
+      return;
+    }
+
+    const matricule = fiche.matricule.trim();
+    if (!matricule) {
+      setMatriculeCheckStatus('idle');
+      return;
+    }
+
+    let active = true;
+    setMatriculeCheckStatus('checking');
+    const timeout = window.setTimeout(() => {
+      void api.isMatriculeAvailable(matricule)
+        .then((available) => {
+          if (!active) return;
+          setMatriculeCheckStatus(available ? 'available' : 'taken');
+          setFormError((error) => error === MATRICULE_VERIFICATION_EN_COURS ? null : error);
+        })
+        .catch((error: unknown) => {
+          if (!active) return;
+          console.error('[SGP] Impossible de vérifier l’unicité du matricule.', error);
+          setMatriculeCheckStatus('unavailable');
+          setFormError((previousError) =>
+            previousError === MATRICULE_VERIFICATION_EN_COURS ? null : previousError
+          );
+        });
+    }, 300);
+
+    return () => {
+      active = false;
+      window.clearTimeout(timeout);
+    };
+  }, [creation, fiche.matricule, personnelCree]);
 
   const premiereErreur = (err: ReturnType<typeof toApiError>) =>
     Object.values(err.errors ?? {})[0]?.[0] || err.message;
@@ -42,6 +82,14 @@ export const PersonnelAdmin: React.FC<PersonnelAdminProps> = ({ onAccessGranted 
   const creerPersonnelEtAcces = async (e: React.SyntheticEvent) => {
     e.preventDefault();
     setFormError(null);
+    if (!personnelCree && matriculeCheckStatus === 'taken') {
+      setFormError('Ce matricule est déjà attribué à un autre personnel.');
+      return;
+    }
+    if (!personnelCree && matriculeCheckStatus === 'checking') {
+      setFormError(MATRICULE_VERIFICATION_EN_COURS);
+      return;
+    }
     setIsSaving(true);
     let personnel = personnelCree;
     try {
@@ -80,7 +128,7 @@ export const PersonnelAdmin: React.FC<PersonnelAdminProps> = ({ onAccessGranted 
     </div>
   );
 
-  const boutons = (libelle: string, onCancel: () => void) => (
+  const boutons = (libelle: string, onCancel: () => void, disableSubmit = false) => (
     <div className="flex justify-end gap-2 pt-2">
       <button
         type="button"
@@ -91,7 +139,7 @@ export const PersonnelAdmin: React.FC<PersonnelAdminProps> = ({ onAccessGranted 
       </button>
       <button
         type="submit"
-        disabled={isSaving}
+        disabled={isSaving || disableSubmit}
         className="px-3.5 py-2 text-xs font-medium text-white bg-brand-800 hover:bg-brand-900 rounded-lg disabled:opacity-60"
       >
         {isSaving ? 'Enregistrement…' : libelle}
@@ -155,7 +203,40 @@ export const PersonnelAdmin: React.FC<PersonnelAdminProps> = ({ onAccessGranted 
               </div>
               <div>
                 <label className={LABEL} htmlFor="p-matricule">Matricule</label>
-                <input id="p-matricule" className={INPUT} required placeholder="Ex. MAT-00123" value={fiche.matricule} onChange={(e) => setFiche({ ...fiche, matricule: e.target.value })} />
+                <input
+                  id="p-matricule"
+                  className={INPUT}
+                  required
+                  placeholder="Ex. MAT-00123"
+                  value={fiche.matricule}
+                  aria-invalid={matriculeCheckStatus === 'taken'}
+                  aria-describedby={matriculeCheckStatus !== 'idle' ? 'p-matricule-status' : undefined}
+                  onChange={(e) => {
+                    setFiche({ ...fiche, matricule: e.target.value });
+                    setFormError(null);
+                    setMatriculeCheckStatus('checking');
+                  }}
+                />
+                {matriculeCheckStatus === 'checking' && (
+                  <p id="p-matricule-status" role="status" className="mt-1 text-[11px] text-slate-500">
+                    Vérification du matricule…
+                  </p>
+                )}
+                {matriculeCheckStatus === 'available' && (
+                  <p id="p-matricule-status" role="status" className="mt-1 text-[11px] text-emerald-700">
+                    Matricule disponible.
+                  </p>
+                )}
+                {matriculeCheckStatus === 'taken' && (
+                  <p id="p-matricule-status" role="alert" className="mt-1 text-[11px] text-rose-600">
+                    Ce matricule est déjà attribué à un autre personnel.
+                  </p>
+                )}
+                {matriculeCheckStatus === 'unavailable' && (
+                  <p id="p-matricule-status" role="status" className="mt-1 text-[11px] text-amber-700">
+                    Vérification indisponible ; l’API vérifiera le matricule à la création.
+                  </p>
+                )}
               </div>
               <div>
                 <label className={LABEL} htmlFor="p-poste">Poste</label>
@@ -171,7 +252,11 @@ export const PersonnelAdmin: React.FC<PersonnelAdminProps> = ({ onAccessGranted 
             <label className={LABEL} htmlFor="p-password">Mot de passe provisoire (8 caractères minimum)</label>
             <input id="p-password" type="text" autoComplete="off" minLength={8} className={INPUT} required value={acces.password} onChange={(e) => setAcces({ ...acces, password: e.target.value })} />
           </div>
-          {boutons(personnelCree ? "Réessayer l'accès" : 'Créer le personnel et son accès', fermerCreation)}
+          {boutons(
+            personnelCree ? "Réessayer l'accès" : 'Créer le personnel et son accès',
+            fermerCreation,
+            !personnelCree && (matriculeCheckStatus === 'checking' || matriculeCheckStatus === 'taken')
+          )}
         </form>
       </Modal>
 

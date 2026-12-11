@@ -110,7 +110,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({ onNavigate }) => {
           {informations.map((info) => (
             <div key={info.label}>
               <dt className="text-[11px] text-slate-500">{info.label}</dt>
-              <dd className="text-xs font-semibold text-slate-900 mt-0.5 break-words">{info.value}</dd>
+              <dd className="text-xs font-semibold text-slate-900 mt-0.5 wrap-break-word">{info.value}</dd>
             </div>
           ))}
         </dl>
