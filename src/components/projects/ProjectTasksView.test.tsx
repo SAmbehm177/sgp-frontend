@@ -89,15 +89,15 @@ describe('ProjectTasksView', () => {
   });
 
   it('crée une tâche avec les valeurs saisies, puis recharge la liste et le projet', async () => {
-    const { container, findByText, getByText, onChanged } = monter();
+    const { baseElement, findByText, getByText, onChanged } = monter();
     await findByText('Maquettes');
 
     fireEvent.click(getByText('Créer une tâche', { selector: 'button' }));
-    changer(container, '#tache-titre', '  Nouvelle tâche ');
-    changer(container, '#tache-description', 'Une description');
-    changer(container, '#tache-priorite', 'haute');
-    changer(container, '#tache-echeance', jour(20));
-    fireEvent.submit(container.querySelector('form') as Element);
+    changer(baseElement, '#tache-titre', '  Nouvelle tâche ');
+    changer(baseElement, '#tache-description', 'Une description');
+    changer(baseElement, '#tache-priorite', 'haute');
+    changer(baseElement, '#tache-echeance', jour(20));
+    fireEvent.submit(baseElement.querySelector('form') as Element);
 
     await waitFor(() => expect(apiMock.createTache).toHaveBeenCalledTimes(1));
     expect(apiMock.createTache.mock.calls[0][0]).toMatchObject({
@@ -114,20 +114,20 @@ describe('ProjectTasksView', () => {
   });
 
   it('refuse un formulaire vide sans appeler l’API', async () => {
-    const { container, findByText, getByText } = monter();
+    const { baseElement, findByText, getByText } = monter();
     await findByText('Maquettes');
 
     fireEvent.click(getByText('Créer une tâche', { selector: 'button' }));
-    fireEvent.submit(container.querySelector('form') as Element);
+    fireEvent.submit(baseElement.querySelector('form') as Element);
 
-    expect(container.textContent).toContain('Le titre est obligatoire.');
+    expect(baseElement.textContent).toContain('Le titre est obligatoire.');
     expect(apiMock.createTache).not.toHaveBeenCalled();
   });
 
   it('n’envoie le responsable que s’il change lors d’une modification', async () => {
-    const { container, findByLabelText } = monter();
+    const { baseElement, findByLabelText } = monter();
     fireEvent.click(await findByLabelText('Modifier « Maquettes »'));
-    fireEvent.submit(container.querySelector('form') as Element);
+    fireEvent.submit(baseElement.querySelector('form') as Element);
 
     await waitFor(() => expect(apiMock.updateTache).toHaveBeenCalledTimes(1));
     expect(apiMock.updateTache.mock.calls[0][1]).not.toHaveProperty('responsable_id');

@@ -55,11 +55,178 @@
   }
 }
 
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes popover-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes badge-enter {
+  from {
+    opacity: 0;
+    transform: scale(0.65);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes bell-ring {
+  0%, 100% { transform: rotate(0); }
+  15%, 45%, 75% { transform: rotate(12deg); }
+  30%, 60%, 90% { transform: rotate(-12deg); }
+}
+
+@keyframes project-tab-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes stats-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes chart-bar-grow {
+  from { opacity: 0.5; transform: scaleY(0.04); }
+  to { opacity: 1; transform: scaleY(1); }
+}
+
+@keyframes chart-bar-fill {
+  from { opacity: 0.5; transform: scaleX(0); }
+  to { opacity: 1; transform: scaleX(1); }
+}
+
+@keyframes chart-line-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes chart-fade-enter {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes chart-point-enter {
+  from { opacity: 0; transform: scale(0.5); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.page-enter {
+  animation: page-enter 320ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.popover-enter {
+  animation: popover-enter 180ms ease-out both;
+}
+
+.badge-enter {
+  animation: badge-enter 220ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.bell-ring {
+  transform-origin: 50% 15%;
+  animation: bell-ring 650ms ease-in-out both;
+}
+
+.nav-link-motion {
+  transition: transform 160ms ease;
+}
+
+.nav-link-motion:hover {
+  transform: translateX(2px);
+}
+
+.project-tab-enter {
+  animation: project-tab-enter 280ms ease-out both;
+}
+
+.stats-kpis > *,
+.stats-panels > *,
+.stats-priority-card,
+.stats-status-row,
+.stats-member-row {
+  animation: stats-enter 360ms ease-out both;
+}
+
+.stats-kpis > :nth-child(2) { animation-delay: 55ms; }
+.stats-kpis > :nth-child(3) { animation-delay: 110ms; }
+.stats-kpis > :nth-child(4) { animation-delay: 165ms; }
+.stats-panels > :nth-child(2) { animation-delay: 80ms; }
+.stats-priority-card:nth-child(2) { animation-delay: 55ms; }
+.stats-priority-card:nth-child(3) { animation-delay: 110ms; }
+
+.stats-progress-fill {
+  transform-origin: left center;
+  animation: chart-bar-fill 650ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  transition: width 650ms ease;
+}
+
+.chart-bar-grow {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: chart-bar-grow 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.chart-bar-fill {
+  transform-origin: left center;
+  animation: chart-bar-fill 650ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.chart-line-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: chart-line-draw 1100ms ease-out 180ms both;
+}
+
+.chart-area-enter {
+  animation: chart-fade-enter 800ms ease-out both;
+}
+
+.chart-point-enter,
+.chart-donut-enter {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: chart-point-enter 420ms ease-out both;
+}
+
+.chart-donut-enter {
+  animation-duration: 600ms;
+}
+
 @media (max-width: 639px) {
   input,
   select,
   textarea {
-    font-size: max(18px, 3em);
+    font-size: 16px;
   }
 }
 
@@ -69,6 +236,7 @@
   *::after {
     scroll-behavior: auto !important;
     animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }

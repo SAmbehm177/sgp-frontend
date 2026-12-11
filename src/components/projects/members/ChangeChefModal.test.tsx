@@ -57,11 +57,11 @@ describe('ChangeChefModal', () => {
   afterEach(() => cleanup());
 
   it('propose tous les membres sauf le chef actuel, et garde l’ancien chef dans le projet par défaut', () => {
-    const { getByLabelText, container } = monter();
+    const { getByLabelText, baseElement } = monter();
     const options = Array.from((getByLabelText(/Nouveau chef de projet/) as HTMLSelectElement).options).map((o) => o.textContent);
 
     expect(options).toEqual(['Sélectionnez un membre actif...', 'Bruno Durand (Membre)', 'Chloé Durand (Expert technique)']);
-    expect((container.querySelector('input[type="radio"]') as HTMLInputElement).checked).toBe(true);
+    expect((baseElement.querySelector('input[type="radio"]') as HTMLInputElement).checked).toBe(true);
     // « Membre » est proposée d'abord ; « Chef de projet » n'est pas proposée à l'ancien chef
     const fonctionsAncien = Array.from((getByLabelText('Fonction de l’ancien chef') as HTMLSelectElement).options).map((o) => o.textContent);
     expect(fonctionsAncien).toEqual(['Membre', 'Expert technique']);
@@ -91,10 +91,10 @@ describe('ChangeChefModal', () => {
   });
 
   it('peut aussi retirer l’ancien chef du projet', async () => {
-    const { getByLabelText, getByText, container } = monter();
+    const { getByLabelText, getByText, baseElement } = monter();
 
     fireEvent.change(getByLabelText(/Nouveau chef de projet/), { target: { value: '3' } });
-    fireEvent.click(container.querySelectorAll('input[type="radio"]')[1]);
+    fireEvent.click(baseElement.querySelectorAll('input[type="radio"]')[1]);
     expect((getByLabelText('Fonction de l’ancien chef') as HTMLSelectElement).disabled).toBe(true);
     fireEvent.click(getByText('Changer de chef', { selector: 'button' }));
 

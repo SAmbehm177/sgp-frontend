@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { X } from 'lucide-react';
 
 interface ModalProps {
@@ -37,45 +38,44 @@ export const Modal: React.FC<ModalProps> = ({
   if (!isOpen) return null;
 
   const maxWidthClasses = {
-    sm: 'max-w-sm',
-    md: 'max-w-md',
-    lg: 'max-w-lg',
-    xl: 'max-w-xl',
-    '2xl': 'max-w-2xl',
+    sm: 'sm:max-w-sm',
+    md: 'sm:max-w-md',
+    lg: 'sm:max-w-lg',
+    xl: 'sm:max-w-xl',
+    '2xl': 'sm:max-w-2xl',
   };
 
-  return (
-    <div className="fixed inset-0 z-50 overflow-y-auto" role="dialog" aria-modal="true">
+  return createPortal(
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-0 sm:p-4" role="dialog" aria-modal="true">
       {/* Backdrop */}
       <div
-        className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs transition-opacity"
+        className="fixed inset-0 bg-slate-900/45 backdrop-blur-[2px] transition-opacity"
         onClick={onClose}
         aria-hidden="true"
       />
 
-      <div className="flex min-h-full items-center justify-center p-4 text-center sm:p-0">
-        <div
-          className={`relative transform overflow-hidden rounded-xl bg-white text-left shadow-xl transition-all w-full ${maxWidthClasses[maxWidth]} border border-slate-200 my-8`}
-        >
-          {/* Header */}
-          <div className="flex items-start justify-between p-5 border-b border-slate-100">
-            <div>
-              <h3 className="text-base font-semibold text-slate-900">{title}</h3>
-              {description && <p className="text-xs text-slate-500 mt-0.5">{description}</p>}
-            </div>
-            <button
-              onClick={onClose}
-              className="text-slate-400 hover:text-slate-600 p-1.5 rounded-lg hover:bg-slate-100 transition-colors"
-              aria-label="Fermer la boîte de dialogue"
-            >
-              <X className="w-5 h-5" />
-            </button>
+      <div
+        className={`relative flex h-full max-h-[100dvh] w-full flex-col overflow-hidden rounded-none border border-slate-200 bg-white text-left shadow-xl transition-all sm:h-auto sm:max-h-[calc(100dvh-2rem)] sm:rounded-xl ${maxWidthClasses[maxWidth]}`}
+      >
+        {/* Header */}
+        <div className="flex shrink-0 items-start justify-between border-b border-slate-100 p-4 sm:p-5">
+          <div>
+            <h3 className="text-base font-semibold text-slate-900">{title}</h3>
+            {description && <p className="mt-0.5 text-xs text-slate-500">{description}</p>}
           </div>
-
-          {/* Content */}
-          <div className="p-5">{children}</div>
+          <button
+            onClick={onClose}
+            className="touch-target flex items-center justify-center rounded-lg p-2 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-600"
+            aria-label="Fermer la boîte de dialogue"
+          >
+            <X className="h-5 w-5" />
+          </button>
         </div>
+
+        {/* Content */}
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-4 sm:p-5">{children}</div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 };
