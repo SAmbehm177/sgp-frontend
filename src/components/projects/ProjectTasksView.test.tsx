@@ -140,6 +140,17 @@ describe('ProjectTasksView', () => {
     await waitFor(() => expect(apiMock.updateTaskStatus).toHaveBeenCalledWith(1, 'termine'));
   });
 
+  it('recharge les tâches et le projet après un changement de statut réussi', async () => {
+    const { findByLabelText, onChanged } = monter(false);
+    await findByLabelText('Marquer « Rédiger le cahier » comme terminée');
+    fireEvent.click(await findByLabelText('Marquer « Rédiger le cahier » comme terminée'));
+
+    await waitFor(() => {
+      expect(apiMock.getTaches).toHaveBeenCalledTimes(2);
+      expect(onChanged).toHaveBeenCalledTimes(1);
+    });
+  });
+
   it('actualise la liste automatiquement pour refléter les changements faits par un autre membre', async () => {
     vi.useFakeTimers();
     const tachesTerminees = taches.map((item) =>

@@ -38,7 +38,7 @@ export const TaskTable: React.FC<TaskTableProps> = ({
       <div
         className="responsive-table-scroll"
         role="region"
-        aria-label="Tableau des tâches, défilement horizontal possible"
+        aria-label="Liste des tâches et de leurs actions"
         tabIndex={0}
       >
         <table className="responsive-card-table min-w-[760px] w-full text-left text-xs border-collapse">

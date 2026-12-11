@@ -42,9 +42,9 @@ export const ProjectStatsView: React.FC<ProjectStatsViewProps> = ({ stats, membr
   });
 
   return (
-    <div className="space-y-6">
+    <div className="stats-stagger space-y-6">
       {/* Indicateurs */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div className="stats-kpis grid grid-cols-2 md:grid-cols-4 gap-4">
         <div className="bg-white p-4 rounded-xl border border-slate-200">
           <span className="text-xs font-medium text-slate-500">Taux d'avancement</span>
           <p className="text-3xl font-bold font-mono tabular-nums text-slate-900 mt-2">{stats.taux_avancement} %</p>
@@ -54,6 +54,7 @@ export const ProjectStatsView: React.FC<ProjectStatsViewProps> = ({ stats, membr
               size="sm"
               showLabel={false}
               colorClass={stats.taux_avancement >= 100 ? 'bg-emerald-600' : 'bg-brand-700'}
+              className="stats-progress"
             />
           </div>
         </div>
@@ -77,7 +78,7 @@ export const ProjectStatsView: React.FC<ProjectStatsViewProps> = ({ stats, membr
         </div>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div className="stats-panels grid grid-cols-1 md:grid-cols-2 gap-6">
         {/* Répartition par statut */}
         <div className="bg-white p-5 rounded-xl border border-slate-200">
           <div className="flex items-center justify-between pb-3 border-b border-slate-100">
@@ -86,8 +87,12 @@ export const ProjectStatsView: React.FC<ProjectStatsViewProps> = ({ stats, membr
           </div>
 
           <div className="mt-4 space-y-3">
-            {statuts.map((s) => (
-              <div key={s.label}>
+            {statuts.map((s, index) => (
+              <div
+                key={s.label}
+                className="stats-status-row"
+                style={{ animationDelay: `${index * 55}ms` }}
+              >
                 <div className="flex justify-between text-xs mb-1">
                   <span className="text-slate-600 font-medium">{s.label}</span>
                   <span className={`font-mono tabular-nums ${s.text}`}>
@@ -95,7 +100,10 @@ export const ProjectStatsView: React.FC<ProjectStatsViewProps> = ({ stats, membr
                   </span>
                 </div>
                 <div className="w-full bg-slate-100 rounded-full h-2 overflow-hidden">
-                  <div className={`${s.bar} h-2 rounded-full`} style={{ width: `${pct(s.n)}%` }} />
+                  <div
+                    className={`${s.bar} h-2 rounded-full stats-progress-fill`}
+                    style={{ width: `${pct(s.n)}%` }}
+                  />
                 </div>
               </div>
             ))}
@@ -111,7 +119,7 @@ export const ProjectStatsView: React.FC<ProjectStatsViewProps> = ({ stats, membr
 
           <div className="mt-4 grid grid-cols-3 gap-3 text-xs">
             {priorites.map((p) => (
-              <div key={p.label} className={`p-3 rounded-lg border ${p.box}`}>
+              <div key={p.label} className={`stats-priority-card p-3 rounded-lg border ${p.box}`}>
                 <span className={`${p.titre} font-semibold block`}>{p.label}</span>
                 <p className={`text-xl font-bold font-mono mt-1 ${p.valeur}`}>{p.n}</p>
               </div>
@@ -133,10 +141,11 @@ export const ProjectStatsView: React.FC<ProjectStatsViewProps> = ({ stats, membr
           {charge.length === 0 ? (
             <div className="py-6 text-center text-xs text-slate-400">Aucun membre affecté à ce projet.</div>
           ) : (
-            charge.map((m) => (
+            charge.map((m, index) => (
               <div
                 key={m.id}
-                className="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs"
+                className="stats-member-row py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs"
+                style={{ animationDelay: `${Math.min(index * 45, 270)}ms` }}
               >
                 <div>
                   <div className="font-semibold text-slate-900 flex items-center gap-2">
@@ -162,6 +171,7 @@ export const ProjectStatsView: React.FC<ProjectStatsViewProps> = ({ stats, membr
                       size="sm"
                       showLabel={false}
                       colorClass={m.taux >= 100 ? 'bg-emerald-600' : 'bg-brand-700'}
+                      className="stats-progress"
                     />
                   </div>
                 </div>

@@ -10,7 +10,7 @@ interface TaskFiltersProps {
 }
 
 const filterClass =
-  'px-2.5 py-1.5 text-xs border border-slate-200 rounded-lg bg-white focus:outline-hidden focus:ring-2 focus:border-brand-800 focus:ring-brand-800/20';
+  'max-w-full px-2.5 py-1.5 text-xs border border-slate-200 rounded-lg bg-white focus:outline-hidden focus:ring-2 focus:border-brand-800 focus:ring-brand-800/20';
 
 /** Recherche et filtres de la liste des tâches. */
 export const TaskFilters: React.FC<TaskFiltersProps> = ({ filtres, onChange, membres }) => {
