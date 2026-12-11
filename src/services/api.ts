@@ -53,6 +53,7 @@ export interface ApiError {
   status: number;
   message: string;
   errors?: Record<string, string[]>;
+  retryAfter?: number;
 }
 
 // Normalise n'importe quelle erreur capturée (ApiError levée par request(), Error JS, valeur inconnue)
@@ -90,7 +91,11 @@ class ApiService {
       });
 
       if (!res.ok) {
-        let errData: { message?: string; errors?: Record<string, string[]> } = {};
+        let errData: {
+          message?: string;
+          errors?: Record<string, string[]>;
+          retry_after?: number;
+        } = {};
         try {
           errData = await res.json();
         } catch {
@@ -107,6 +112,9 @@ class ApiService {
               ? 'Une erreur est survenue sur le serveur. Réessayez dans un instant.'
               : errData.message || `Erreur serveur (${res.status})`,
           errors: errData.errors,
+          retryAfter: Number(
+            errData.retry_after ?? res.headers.get('Retry-After') ?? 0
+          ),
         };
 
         // Session expirée uniquement si un jeton existait (un 401 au login = mauvais identifiants)

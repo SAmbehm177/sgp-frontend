@@ -116,6 +116,42 @@ describe('partial updates', () => {
   });
 });
 
+describe('authentication errors', () => {
+  const fetchMock = vi.fn();
+
+  beforeEach(() => {
+    fetchMock.mockReset();
+    vi.stubGlobal('fetch', fetchMock);
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it('expose la durée avant une nouvelle tentative de connexion', async () => {
+    fetchMock.mockResolvedValue(
+      new Response(
+        JSON.stringify({
+          message: 'Trop de tentatives.',
+          retry_after: 60,
+        }),
+        {
+          status: 429,
+          headers: {
+            'Content-Type': 'application/json',
+            'Retry-After': '60',
+          },
+        }
+      )
+    );
+
+    await expect(api.login('utilisateur@example.com', 'invalide')).rejects.toMatchObject({
+      status: 429,
+      retryAfter: 60,
+    });
+  });
+});
+
 describe('project deletion', () => {
   const fetchMock = vi.fn();
 

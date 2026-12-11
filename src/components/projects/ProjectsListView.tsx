@@ -10,7 +10,7 @@ import { EmptyState } from '../common/EmptyState';
 import { Modal } from '../common/Modal';
 import { formatJour } from '../../utils/format';
 import { getLocalDateString, isBeforeLocalToday } from '../../utils/date';
-import { Folder, Plus, Search, Calendar, Users, AlertCircle } from 'lucide-react';
+import { Folder, Plus, Search, Calendar, Users, AlertCircle, UserRound } from 'lucide-react';
 
 interface ProjectsListViewProps {
   onNavigate: NavigateFn;
@@ -291,6 +291,7 @@ export const ProjectsListView: React.FC<ProjectsListViewProps> = ({
                 const open = () => onNavigate('project-detail', { id: projet.id });
                 const taux = projet.taux_avancement ?? 0;
                 const nb = projet.membres_count;
+                const chefs = projet.chefs_noms ?? [];
 
                 return (
                   <article
@@ -312,6 +313,18 @@ export const ProjectsListView: React.FC<ProjectsListViewProps> = ({
                       <p className="text-xs text-slate-500 mt-2 line-clamp-2 leading-relaxed">
                         {projet.description || <span className="italic">Aucune description.</span>}
                       </p>
+
+                      {chefs.length > 0 && (
+                        <div className="mt-3 flex items-center gap-1.5 text-[11px] text-slate-600">
+                          <UserRound className="h-3.5 w-3.5 text-slate-400" />
+                          <span>
+                            <span className="font-medium">
+                              {chefs.length > 1 ? 'Chefs de projet' : 'Chef de projet'} :
+                            </span>{' '}
+                            {chefs.join(', ')}
+                          </span>
+                        </div>
+                      )}
 
                       <div className="mt-4">
                         <ProgressBar

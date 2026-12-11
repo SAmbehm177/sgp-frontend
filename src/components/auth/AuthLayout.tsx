@@ -100,10 +100,14 @@ export const AuthAlert: React.FC<{ title: string; message: string }> = ({ title,
   </div>
 );
 
-export const AuthButton: React.FC<{ loading: boolean; children: React.ReactNode }> = ({ loading, children }) => (
+export const AuthButton: React.FC<{ loading: boolean; disabled?: boolean; children: React.ReactNode }> = ({
+  loading,
+  disabled = false,
+  children,
+}) => (
   <button
     type="submit"
-    disabled={loading}
+    disabled={loading || disabled}
     className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl bg-brand-700 px-4 py-3.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-brand-800 focus:outline-hidden focus:ring-4 focus:ring-brand-200/70 disabled:cursor-not-allowed disabled:opacity-60"
   >
     {loading ? (
